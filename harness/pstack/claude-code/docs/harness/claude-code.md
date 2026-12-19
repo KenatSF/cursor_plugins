@@ -13,8 +13,9 @@ pstack skills use Cursor names. In Claude Code, read this file once per session,
 | `Grep`, `Glob` | `Bash` with `rg` when the session has no `Grep` or `Glob`. |
 | Cursor's built-in `create-skill` skill | To change an existing skill, edit its files directly. To write a new one, use a `skill-creator` skill if the session lists one. Otherwise write the `SKILL.md` by hand, with `name` and `description` in its frontmatter. |
 | `/deslop` from `cursor-team-kit` | Claude Code does not install that plugin. Use a `deslop` skill if the session lists one. Otherwise make the pass yourself over the branch diff: remove comments that break the file's style, defensive checks or `try`/`catch` that are abnormal on trusted paths, casts to `any` that only silence a type error, and nesting that an early return removes. Keep behavior unchanged. |
-| `control-ui`, `control-cli` from `cursor-team-kit` | Use the project's `verify-<app>` skill when it has one. Otherwise drive the surface through `Bash` with the repo's own harness, such as Playwright or its test and demo scripts, and capture the output or screenshots. When nothing can drive it, skip with the line in Cursor-only features. |
+| `control-ui`, `control-cli` from `cursor-team-kit` | Use the project's `verify-<app>` skill when it has one. Otherwise drive the surface through `Bash`: reuse the repo's own harness, such as Playwright or its test and demo scripts, or build a temporary one from local tools around the dev server or the CLI, and capture the output or screenshots. Skip with the line in Cursor-only features only when that fails too. |
 | `/visualize` | Draw the chart or diagram in Mermaid. |
+| Cursor's `/loop` command | Claude Code's own `/loop` when the session lists it. Otherwise repeat the step yourself until its stop condition holds, with a watcher subagent when the wake is an event. |
 
 ## Subagent fields
 
