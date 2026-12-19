@@ -47,6 +47,13 @@ const TERMS = [
   { key: "~/.cursor/plugins/", re: /\.cursor\/plugins|\.cursor-plugin/ },
   { key: ".cursor/rules/", re: /\.cursor\/rules|always-applied rule/ },
   { key: "agent-transcripts", re: /agent-transcripts|\.cursor\/projects/ },
+  { key: "`create-skill`", re: /\bcreate-skill\b/ },
+  { key: "`/deslop`", re: /\bdeslop\b/ },
+  { key: "`control-ui`", re: /\bcontrol-(ui|cli)\b/ },
+  { key: "`/visualize`", re: /\/visualize\b/ },
+  { key: "`/loop`", re: /\/loop\b/ },
+  { key: "A Project worker", re: /Project worker/ },
+  { key: "babysit skill", re: /built-in babysit/ },
   { key: "Cursor-only features", re: /Bugbot|Cursor [Aa]utomation|cursor\.(sh|com)\/automations|[Cc]loud [Aa]gent|built-in PR tool/ },
 ];
 const ROUTE_KEY = "Run another pstack skill";

@@ -11,6 +11,11 @@ pstack skills use Cursor names. In Claude Code, read this file once per session,
 | Open a todolist, or copy steps into the todolist tool | Use `TodoWrite` if the session offers it. Otherwise keep the list in your reply and update it at each phase. |
 | Run another pstack skill (`/name` or "the **name** skill") | `Read` `<pstack>/skills/<name>/SKILL.md` and follow it. The `Skill` tool refuses most pstack skills. When you tell the user to type it, write `/pstack:<name>`. |
 | `Grep`, `Glob` | `Bash` with `rg` when the session has no `Grep` or `Glob`. |
+| Cursor's built-in `create-skill` skill | To change an existing skill, edit its files directly. To write a new one, use a `skill-creator` skill if the session lists one. Otherwise write the `SKILL.md` by hand, with `name` and `description` in its frontmatter. |
+| `/deslop` from `cursor-team-kit` | Claude Code does not install that plugin. Use a `deslop` skill if the session lists one. Otherwise make the pass yourself over the branch diff: remove comments that break the file's style, defensive checks or `try`/`catch` that are abnormal on trusted paths, casts to `any` that only silence a type error, and nesting that an early return removes. Keep behavior unchanged. |
+| `control-ui`, `control-cli` from `cursor-team-kit` | Use the project's `verify-<app>` skill when it has one. Otherwise drive the surface through `Bash`: reuse the repo's own harness, such as Playwright or its test and demo scripts, or build a temporary one from local tools around the dev server or the CLI, and capture the output or screenshots. Skip with the line in Cursor-only features only when that fails too. |
+| `/visualize` | Draw the chart or diagram in Mermaid. |
+| Cursor's `/loop` command | Claude Code's own `/loop` when the session lists it. Otherwise repeat the step yourself until its stop condition holds, with a watcher subagent when the wake is an event. |
 
 ## Subagent fields
 
@@ -27,6 +32,7 @@ pstack skills use Cursor names. In Claude Code, read this file once per session,
 | `run_in_background: true` | Omit. Subagents run in the background by default and notify you when they finish. |
 | `resume` | Spawn a new agent and paste the earlier result into its brief. |
 | `file_attachments` | List the paths in the brief. |
+| A Project worker | An `Agent` subagent, spawned as this table says. Its kickoff still opens with the `worker.md` line. |
 
 ## Models
 
@@ -66,3 +72,4 @@ Claude Code has no Cursor Automations, Bugbot, Cursor cloud agents, or built-in 
 | Bugbot | Bugbot comments on a GitHub PR are ordinary review threads, so triage them with the forge command that the step gives. Skip a step that starts, waits for, or configures Bugbot when the PR has no Bugbot check or comment. |
 | Cursor cloud agents | `environment: "cloud"` maps to a worktree, as in Subagent fields. Skip a step that needs the cloud agent itself, such as its dashboard status or its own machine. |
 | A built-in PR tool | Use the forge command that the step gives, such as `gh pr create`. That is not a skip, so write no line. |
+| Cursor's built-in babysit skill | Claude Code has none, so the Babysit playbook is the only path. That is not a skip, so write no line. |
