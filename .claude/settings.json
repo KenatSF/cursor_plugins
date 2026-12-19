@@ -1,0 +1,13 @@
+{
+  "extraKnownMarketplaces": {
+    "marketplace-plugins": {
+      "source": {
+        "source": "github",
+        "repo": "KenatSF/cursor_plugins"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "pstack@marketplace-plugins": true
+  }
+}
