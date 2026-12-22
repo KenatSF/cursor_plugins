@@ -57,6 +57,8 @@ const TERMS = [
   { key: "Cursor-only features", re: /Bugbot|Cursor [Aa]utomation|cursor\.(sh|com)\/automations|[Cc]loud [Aa]gent|built-in PR tool/ },
 ];
 const ROUTE_KEY = "Run another pstack skill";
+// Claude Code rejects a Cursor slug in an agent's `model:` and falls back to an older model, so the tree uses its alias and effort.
+const AGENT_MODEL = /^model: claude-(opus|sonnet|haiku|fable)-[\d-]+-(low|medium|high|xhigh)(?:-fast)?$/m;
 const SKILL_NAME = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 function walk(dir) {
@@ -144,6 +146,18 @@ function render() {
     const path = `skills/${skill}/SKILL.md`;
     const text = files.get(path).bytes.toString("utf8");
     if (wrap) files.get(path).bytes = Buffer.from(text.replace(/^(# .*)\n+/m, `$1\n\n${line}\n\n`));
+  }
+  for (const [path, entry] of files) {
+    if (!path.startsWith("agents/")) continue;
+    const text = entry.bytes.toString("utf8");
+    const [frontmatter] = text.match(/^---\n[\s\S]*?\n---\n/) ?? [""];
+    if (!/^model:/m.test(frontmatter)) continue;
+    if (!AGENT_MODEL.test(frontmatter)) {
+      console.log(`FAIL ${path} has a model line that does not map to a Claude Code alias and effort`);
+      process.exit(1);
+    }
+    const mapped = frontmatter.replace(AGENT_MODEL, "model: $1\neffort: $2");
+    entry.bytes = Buffer.from(mapped + text.slice(frontmatter.length));
   }
   files.set("LICENSE", file(join(PSTACK, "LICENSE")));
   for (const manifest of MANIFESTS) files.set(manifest, file(join(PSTACK, "plugin.json")));
