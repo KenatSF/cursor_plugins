@@ -1,0 +1,31 @@
+name: Fork checks
+
+on: pull_request
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check the fork's rules
+        run: node fork/check.mjs --base origin/${{ github.base_ref }}
+
+      - name: Check generated pstack harness trees
+        run: node scripts/generate-pstack-harness-trees.mjs --check
+
+      - name: Test the fork's tools
+        run: node --test "fork/test/*.test.mjs"
