@@ -11,3 +11,8 @@ export function isNewer(version, than) {
   const at = left.findIndex((part, index) => part !== right[index]);
   return at !== -1 && left[at] > right[at];
 }
+
+export function nextPatch(version) {
+  const [major, minor, patch] = parseVersion(version);
+  return `${major}.${minor}.${patch + 1}`;
+}
