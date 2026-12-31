@@ -1,0 +1,51 @@
+{
+  "rules": [
+    {
+      "id": "marketplace-name",
+      "why": "The upstream name collides with the official marketplace, so nobody could install both.",
+      "files": [".claude-plugin/marketplace.json", ".cursor-plugin/marketplace.json"],
+      "json": { "path": "name", "equals": "marketplace-plugins" }
+    },
+    {
+      "id": "manual-skills",
+      "why": "Skills load only from a slash command. The model never starts one on its own.",
+      "files": ["pstack/skills/*/SKILL.md"],
+      "except": ["pstack/skills/setup-pstack/SKILL.md"],
+      "everyFileMatches": "^---\\n(?:(?!---\\n).*\\n)*disable-model-invocation: true\\n"
+    },
+    {
+      "id": "no-gemini",
+      "why": "DeepSeek holds the panel seat that upstream gives to Gemini.",
+      "files": ["pstack/**", "pstack/**/.*/**"],
+      "noFileMatches": "[Gg][Ee][Mm][Ii][Nn][Ii][- ]\\d"
+    },
+    {
+      "id": "deepseek-seat",
+      "why": "The review and design panels need a seat from a second vendor, and the fork chose DeepSeek.",
+      "files": [
+        "pstack/skills/arena/SKILL.md",
+        "pstack/skills/poteto-mode/SKILL.md",
+        "pstack/skills/setup-pstack/SKILL.md"
+      ],
+      "everyFileMatches": "deepseek-v4-pro"
+    },
+    {
+      "id": "opus-floor",
+      "why": "The fork defaults to Opus 5.6. An older slug would move a role back to an older model.",
+      "files": ["pstack/**", "pstack/**/.*/**"],
+      "noFileMatches": "claude-opus-(?:[0-4](?!\\d)|5(?!\\d|-(?:[6-9]|[1-9]\\d)(?!\\d)))[\\w.-]*"
+    },
+    {
+      "id": "own-version",
+      "why": "The fork numbers its own releases from 1.0.0, so an upstream version can never replace one.",
+      "files": ["pstack/plugin.json", "pstack/.cursor-plugin/plugin.json"],
+      "minVersion": "1.0.0"
+    },
+    {
+      "id": "lf-endings",
+      "why": "The harness generator reads frontmatter with LF only, so a CRLF checkout on Windows fails.",
+      "files": [".gitattributes"],
+      "everyFileMatches": "(?:^|\\n)\\* text=auto eol=lf(?:\\n|$)"
+    }
+  ]
+}
